@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tempo Run Club · Fictional sample</title><link rel="stylesheet" href="samples.css">
+<style>
+body{color:#f8f8f6;background:#121314}header{font:bold italic 27px Arial;letter-spacing:-1px}header span,small{font: bold 13px monospace;letter-spacing:1px;color:#d1ff46}
+main{display:grid;grid-template-columns:56% 44%;align-items:center;margin:0 5% 4%}
+h1{font:900 italic clamp(60px,8vw,145px)/.9 'Arial Black',Arial;letter-spacing:-.09em}em{color:#d1ff46}
+.photo{background-position:0 14%;min-height:480px;aspect-ratio:2/3;position:relative}
+.photo:after{content:'///';position:absolute;right:5%;bottom:1%;font:bold italic 10vw Arial;color:#d1ff46;letter-spacing:-.06em}
+section{padding-right:10%}button{color:white;border-color:#656565;font-weight:700;flex:1}button[aria-pressed=true]{background:#d1ff46;color:#101010}article{border-top:1px solid #777;margin-top:18px;padding-top:16px}
+article b{font-size:21px}h2{font: bold 13px monospace;letter-spacing:1px;margin-top:36px}
+@media(max-width:770px){main{display:flex;flex-direction:column;align-items:stretch}.photo{min-height:0;aspect-ratio:2.2;background-position:0 9%;margin-top:20px}section{padding:0}header span{font-size:10px}}
+</style>
+<nav><a href="index.html#samples">← View work</a> Fictional sample</nav>
+<header>TEMPO /// <span>RUN CLUB + STUDIO</span></header>
+<main><section><h1>FIND YOUR<br><em>PACE.</em></h1><p>Meet us at River Park, east gate. Our coaches lead three free group sessions a week.</p>
+<h2>WEEKLY SCHEDULE</h2><div class="row"><button>Mon</button><button>Wed</button><button>Sat</button></div>
+<article aria-live="polite"></article></section><div class="photo" role="img" aria-label="Runner in motion"></div></main>
+<script>
+const sessions=[['Easy miles','6:30 AM','30 min','Walk or jog the river loop with a coach at the back. First timers welcome.'],['Track intervals','6:00 PM','45 min','Six short efforts with walking breaks. Choose your own pace.'],['Social long run','8:00 AM','60 min','Join the 5K or 10K group and finish together at the park café.']]
+const tabs=document.querySelectorAll('button')
+tabs.forEach((button,i)=>button.onclick=()=>{
+ tabs.forEach(b=>b.setAttribute('aria-pressed',b===button))
+ const [title,time,duration,text]=sessions[i]
+ document.querySelector('article').innerHTML='<div class="row"><b>'+title+'</b><small>'+time+' · '+duration+'</small></div><p>'+text+'</p>'
+})
+tabs[0].click()
+</script></html>

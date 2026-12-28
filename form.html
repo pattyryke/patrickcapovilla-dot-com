@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fieldwork Architecture · Fictional sample</title><link rel="stylesheet" href="samples.css">
+<style>
+body{background:#f4f2ec;color:#292b24}header{font-size:14px}header b{font-size:25px;letter-spacing:-1.5px}
+main{margin:1% 5% 5%;display:grid;grid-template-columns:54% 1fr;gap:6%;align-items:center}
+.photo{--pos:50%;aspect-ratio:1.02;background-position-y:65%}
+.photo[data-index="1"],.photo[data-index="2"]{background-image:url(houses.png);background-size:200% auto;background-position:0 55%}
+.photo[data-index="2"]{background-position:100% center}
+h1{font:normal clamp(45px,6.6vw,112px)/.96 Georgia;letter-spacing:-.064em}small{font:12px monospace;letter-spacing:.14em}
+p{margin:28px 0 42px;line-height:1.7}button{border-radius:50%;width:52px;height:52px;display:grid;place-content:center;font-size:23px}button:hover{background:#262821;color:white}
+.row{justify-content:flex-start}span{margin-right:16px}
+@media(max-width:720px){main{display:block}.photo{aspect-ratio:1.25;margin-bottom:24px}h1{margin:10px 0}p{margin:14px 0}header b{font-size:20px}}
+</style>
+<nav><a href="index.html#samples">← View work</a> Fictional sample</nav><header><b>Fieldwork</b> Residential Architecture</header>
+<main><div role="img" class="photo"></div><section><div aria-live="polite"><small></small><h1></h1><p></p></div>
+<div class="row"><span></span><button aria-label="Previous project">←</button><button aria-label="Next project">→</button></div></section></main>
+<script>
+const projects=[['ARIZONA / 2025','Olive House','A deep stone overhang shades the living room through the afternoon. The plan wraps around one mature olive tree.','Sunlit stone home beside an olive tree'],['OREGON / 2024','Pine Hollow','A compact cabin sits just above the forest floor. Full-height glass frames the trees from the reading nook.','Black gabled cabin among pines'],['ALGARVE / 2023','Casa Azul','A series of arches connects the cool interior to a narrow courtyard pool and a view of the Atlantic.','White courtyard and blue pool overlooking the sea']]
+let n=0
+function show(i){
+ n=(i+projects.length)%projects.length
+ const photo=document.querySelector('.photo')
+ photo.dataset.index=n;photo.ariaLabel=projects[n][3]
+ ;['small','h1','p'].forEach((tag,j)=>document.querySelector(tag).textContent=projects[n][j])
+ document.querySelector('span').textContent='0'+(n+1)+' / 03'
+}
+document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>show(n+(i?1:-1)))
+show(0)
+</script></html>

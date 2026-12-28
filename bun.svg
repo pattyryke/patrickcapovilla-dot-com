@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 440">
+<defs>
+<radialGradient id="toast" cx=".32" cy=".28" r=".75"><stop stop-color="#ffe08b"/><stop offset=".7" stop-color="#f99938"/><stop offset="1" stop-color="#c45020"/></radialGradient>
+<path id="swirl" d="M94 209C80 86 289 32 367 136S377 313 257 325 81 274 107 189 287 80 329 171 267 290 201 265 174 160 234 165 292 227 244 221"/>
+</defs>
+<g transform="rotate(-12 250 220)">
+<ellipse cx="255" cy="266" rx="205" ry="131" fill="#af353f"/>
+<path d="M57 173Q15 344 176 377T422 304Q465 238 413 149Z" fill="#cf5620" stroke="#7f2c1d" stroke-width="7"/>
+<path d="M95 263l14 72m61-27 6 67m211-126-14 95" stroke="#ef9535" stroke-width="18" stroke-linecap="round"/>
+<ellipse cx="241" cy="198" rx="191" ry="145" fill="url(#toast)" stroke="#842d20" stroke-width="7"/>
+<g fill="none" stroke-linecap="round"><use href="#swirl" stroke="#8b3214" stroke-width="14"/><use href="#swirl" transform="translate(0 -10)" stroke="#b94d17" stroke-width="6"/>
+<path d="M67 225Q122 192 223 77M79 290Q229 161 311 77M152 329Q307 183 376 122M244 338Q328 232 416 181M325 325l88-69" stroke="#fff1c9" stroke-width="18"/>
+<path d="M79 290l4 30m69 9 1 25m90-17-1 38m83-53-5 22" stroke="#fff1c9" stroke-width="15"/></g></g>
+<path fill="#fff3d4" d="M73 30q3 37 30 39-26 3-30 42-4-38-30-42 26-3 30-39M437 305q4 41 36 46-33 3-36 46-4-43-35-46 30-4 35-46"/>
+</svg>
