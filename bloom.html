@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blush &amp; Stem · Fictional sample</title><link rel="stylesheet" href="samples.css">
+<style>
+body{background:#fff8f3;color:#532137}header{justify-content:center;font:italic 34px Georgia;letter-spacing:-2px}
+main{width:min(1080px,90%);margin:0 auto 50px;display:grid;grid-template-columns:47% 1fr;gap:8%;align-items:center}
+.photo{--pos:100%;border-radius:50% 50% 8px 8px;aspect-ratio:3/4;background-position-y:32%}
+h1{font:normal clamp(46px,5vw,82px)/1 Georgia;letter-spacing:-.055em}
+small{font-size:11px;letter-spacing:.18em;font-weight:bold}
+fieldset{padding:0;border:0;margin:25px 0}legend{margin-bottom:12px;font-weight:bold}
+label{display:flex;gap:6px;align-items:center;min-height:44px;cursor:pointer}
+input{accent-color:#782248;width:18px;height:18px}
+.row label{flex:1;justify-content:center;border:1px solid #c3a2ac;border-radius:12px;flex-wrap:wrap;padding:8px}
+label:has(:checked){background:#fce4e6;border-color:#852c51}
+output{display:block;background:#61213f;color:white;padding:18px 22px;border-radius:32px;text-align:center;font-weight:600}
+@media(max-width:760px){main{display:block}.photo{aspect-ratio:1.65;border-radius:120px 120px 8px 8px;margin-bottom:18px;background-position-y:43%}h1{margin:10px 0}fieldset{margin:16px 0}.row{gap:5px}.row label{font-size:14px;padding:6px}}
+</style>
+<nav><a href="index.html#samples">← View work</a> Fictional sample</nav>
+<header>✿ Blush &amp; Stem</header><main><div class="photo" role="img" aria-label="Peach roses and pink cosmos tied with blush ribbon"></div>
+<form><small>THE SEASONAL COLLECTION</small><h1>Peach Melba</h1><p>Garden roses, raspberry ranunculus and airy cosmos, hand-tied with silk ribbon.</p>
+<fieldset><legend>Choose your bouquet</legend><div class="row"><label><input type="radio" name="size" value="38">Petite</label><label><input type="radio" name="size" value="58" checked>Classic</label><label><input type="radio" name="size" value="88">Grand</label></div></fieldset>
+<fieldset><legend>Finishing touches</legend><label><input type="checkbox" value="14"> Glass vase · +$14</label><label><input type="checkbox" value="8"> Local delivery · +$8</label></fieldset>
+<output aria-live="polite"></output><p>Sample only. Checkout is disabled.</p></form></main>
+<script>
+const form=document.querySelector('form')
+form.onchange=()=>{
+ const total=[...form.querySelectorAll(':checked')].reduce((sum,input)=>sum+Number(input.value),0)
+ form.querySelector('output').textContent=form.querySelector('input:checked').parentElement.textContent+' bouquet · $'+total
+}
+form.onchange()
+</script></html>

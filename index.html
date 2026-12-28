@@ -1,83 +1,109 @@
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta
-			name="viewport"
-			content="width=device-width, initial-scale=1.0"
-		/>
-		<title>Patrick Capovilla</title>
-		<link
-			rel="stylesheet"
-			href="styles.css"
-		/>
-		<script src="scripts.js"></script>
-	</head>
-	<body>
-		<div
-			id="root"
-			class="modern"
-		>
-			<div class="background-container">
-				<div class="background">
-					<div class="main">
-						<div class="top-bar">
-							<div class="title-container">
-								<div class="title">patrickcapovilla.com</div>
-							</div>
-						</div>
-						<div class="content">
-							<div class="projects">
-								<div class="project-card">
-									<div class="project-title">DnD Soundboard</div>
-									<div class="project-description">A soundboard application for Dungeons & Dragons sessions.</div>
-									<a
-										href="/soundboard"
-										class="project-link"
-									>
-										View Project
-									</a>
-								</div>
-							</div>
-						</div>
-						<div class="footer">
-							<div class="contact-me">
-								<div class="text">
-									<p class="outline-text">iam@patrickcapovilla.com</p>
-								</div>
-								<div class="icons">
-									<ul class="icon-list outline-text">
-										<li>
-											<div class="circle">
-												<img
-													src="/public/linkedin-50.png"
-													onclick="handleLinkedIn()"
-												/>
-											</div>
-										</li>
-										<li>
-											<div class="circle">
-												<img
-													src="/public/github-50.png"
-													onclick="handleGithub()"
-												/>
-											</div>
-										</li>
-										<li>
-											<div class="circle">
-												<img
-													src="/public/discord-50.png"
-													onclick="handleDiscord()"
-												/>
-											</div>
-										</li>
-									</ul>
-								</div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patrick Capovilla — Web Designer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#bd8155;color:#202139;font-family:'Helvetica Neue',Arial,sans-serif}
+main{height:100dvh;position:relative;isolation:isolate;user-select:none}
+canvas{position:absolute;inset:0;pointer-events:none}
+body{background-color:#bae1d9;background-image:radial-gradient(ellipse at 31% 12%,#fffad994,transparent 69%),linear-gradient(90deg,#ffffff2e 50%,transparent 50%),linear-gradient(#ffffff2e 50%,transparent 50%);background-size:cover,68px 68px,68px 68px}
+#grain{display:none}#shadow{position:absolute;left:50%;transform:translateX(-50%);pointer-events:none;background:#efad71;box-shadow:12px 22px 42px #26584c45;z-index:-1}.active3d #shadow{background:#45665246;filter:blur(20px)}
+.glass{position:fixed;bottom:max(22px,env(safe-area-inset-bottom));right:clamp(18px,3vw,48px);background:linear-gradient(150deg,#ffffffbf,#ffffff5c);backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px);border:1.5px solid #fffe;border-radius:18px;padding:15px 22px;display:flex;align-items:center;gap:11px;font-weight:600;font-size:16px;color:#213849;box-shadow:inset 0 -3px 6px #78c2c237,inset 0 2px 3px white,0 6px 16px #285f6329;transition:transform .18s}
+.glass:hover{transform:translateY(-3px);text-decoration:none}
+.glass:active{transform:scale(.96)}
+.paper{width:min(28vw,44dvh,410px);position:absolute;top:0;left:0;aspect-ratio:7/4;border-radius:4px;container-type:inline-size;touch-action:none;cursor:grab;transform-origin:center;will-change:transform;background:#fff9eb;box-shadow:0 2px 1px #76533866,1px 5px 8px #532b1e40,calc(var(--lift,6px)*.24) calc(var(--lift,6px)*.48) calc(var(--lift,6px)*.7) #46200842}
+.active3d #card{transform-origin:0 0}
+#card:active{cursor:grabbing}
+.paper:before{content:"";position:absolute;inset:0;background:url(paper.svg);opacity:.19;mix-blend-mode:multiply;pointer-events:none}
+.paper:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(130deg,#fff4,transparent 55%,#dc995111)}
+.paper>*{position:absolute;z-index:1}
+h1{left:7%;top:24%;font:900 9.35cqw/.92 Georgia,serif;letter-spacing:-.068em;margin:0}
+.services{left:7.5%;top:60%;margin:0;font:600 3.05cqw/1.2 Arial;letter-spacing:-.03em}
+small{left:7.5%;top:12%;font-weight:750;font-size:2.6cqw;letter-spacing:.19em;text-transform:uppercase;color:#994027}
+button,a{color:inherit;font:inherit;cursor:pointer;border:0;background:none;padding:0;text-decoration:none}
+.avatar{right:5.5%;width:36%;aspect-ratio:1;top:9%;background:url(wave.png) 100% 0/300% 200% no-repeat;mix-blend-mode:multiply}
+footer{left:7.5%;right:7.5%;bottom:10%;border-top:.19cqw solid;padding-top:2.55cqw;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:3.3cqw;letter-spacing:-.03em}
+footer button:last-child{font-size:2.35cqw;color:#994027}
+button:hover,a:hover{text-decoration:underline;text-underline-offset:.18em}
+dialog{width:min(420px,92vw);background:#fff9eb;color:inherit;border:none;padding:30px;box-shadow:0 15px 60px #25150666;line-height:1.5}
+dialog::backdrop{background:#27190670}
+h2{font: bold 30px Georgia;margin:0 0 16px;letter-spacing:-1px}
+dialog button,dialog a{color:#994027;font-weight:bold}
+dialog form{float:right}
+@media(max-aspect-ratio:1/1){#card{width:min(44vw,35dvh)}}
+@media(max-width:580px){#card{width:min(50vw,35dvh)}footer{font-size:3.7cqw}footer button:last-child{font-size:2.8cqw}small{font-size:2.6cqw}}
+
+#work{left:clamp(18px,3vw,48px);right:auto}
+#contact{background:linear-gradient(145deg,#223952ef,#142639d9);color:white;border:1px solid #ffffff99;box-shadow:inset 0 1px 2px #ffffff57,0 6px 16px #102d4530}
+dialog{border-radius:22px}
+#samples a{display:flex;align-items:center;gap:16px;padding:15px 0;border-top:1px solid #cbbfab;color:#202139}
+#samples img{width:30%;border-radius:9px;background:#ffb3b6}
+@media(max-width:450px){.glass{padding:13px 14px;font-size:14px;gap:7px;right:10px}#work{left:10px}}
+#samples{width:min(660px,94vw);padding:clamp(16px,4vw,32px);max-height:86dvh}
+#samples a{color:#252a3c;gap:14px;padding:11px 0;font-size:17px}
+#samples a:after{content:'↗';margin-left:auto}
+#samples img,#samples i{flex:none;width:22%;aspect-ratio:1.8;object-fit:cover;border-radius:8px}
+#samples i{background:url(covers.png) var(--pos,0%) var(--y,14%)/300% auto}
+#samples em{display:block;font:14px/1.4 Arial;color:#5f6172}
+.paper footer{font-size:3.32cqw}
+#reader{width:min(92vw,820px,130dvh);padding:0;border:0;background:transparent;overflow:visible;box-shadow:none}
+#reader::backdrop{background:#14273488;backdrop-filter:blur(5px)}
+#reader .paper{position:relative;width:100%;cursor:default;user-select:text;touch-action:auto;box-shadow:0 4px 0 #d6c4aa,0 18px 50px #1d182445}
+#reader .dismiss{position:absolute;right:0;bottom:calc(100% + 12px);background:#fff9eb;border-radius:24px;padding:10px 18px;color:#202139}
+#reader footer a{color:#87371f}
+#details{width:min(470px,94vw);max-height:90dvh;padding:clamp(20px,5vw,32px)}
+#inquiry{float:none;clear:both}
+#inquiry label{display:block;font-weight:600;font-size:14px;margin:14px 0}
+#inquiry input,#inquiry textarea{display:block;width:100%;padding:11px;border-radius:9px;border:1px solid #b6ab9a;background:#fffefa;color:inherit;font:16px/1.4 Arial;margin-top:5px;resize:vertical}
+#inquiry button{padding:12px 14px;border-radius:10px;font-size:15px}
+#inquiry button[type=submit]{background:#213849;color:white}
+#details p,#details details,#feedback{font-size:14px}
+summary{cursor:pointer;font-weight:bold}
+#feedback{display:block;margin-top:8px}
+@media(max-width:520px){#reader .paper{aspect-ratio:1.44}#reader footer{font-size:3.95cqw;bottom:9%}#reader .services{font-size:3.85cqw;top:63%}#reader small{font-size:3.4cqw}#reader h1{font-size:11cqw}#reader .avatar{top:14%}}
+#contact{display:none}
+.paper h1{font-size:7.9cqw;top:19%}
+.paper small{top:8%;font-size:2.3cqw}
+.paper .services{top:51%;font-size:3cqw;line-height:1.4}
+.paper .services span{display:block;font-size:2.65cqw;font-weight:400}
+.paper .avatar{width:32%;top:6%}
+.paper footer{bottom:6%;font-size:2.68cqw;padding-top:2cqw}
+.paper footer span{line-height:1.38}
+.paper footer button{color:white;background:#213849;padding:2.35cqw 3.5cqw;border-radius:5cqw;font:600 3.1cqw Arial;min-height:28px;touch-action:manipulation}
+#reader .paper footer{font-size:2.8cqw}
+@media(max-width:580px){#card{width: min(59vw,36dvh)}.paper footer button{min-height:22px}}
+@media(max-width:520px){#reader .paper h1{font-size:10cqw}#reader .paper .services{top:51%;font-size:3.8cqw}#reader .services span{font-size:3.35cqw}#reader .paper footer{font-size:3.55cqw}#reader footer button{font-size:3.8cqw;min-height:40px}}
+</style></head><body>
+<main><div id="shadow"></div><canvas id="grain"></canvas>
+<article class="paper" id="card" title="Double-click to read" tabindex="0" aria-label="Patrick’s business card. Double tap or press Enter to read. Drag to throw.">
+<small>Web Designer</small><h1>Patrick<br>Capovilla</h1><p class="services">One-page sites for local businesses<span>Mobile design · Launch support · Updates</span></p>
+<span class="avatar" id="portrait" role="img" aria-label="Waving Patrick"></span>
+<footer><span>patrickcapovilla.com<br>patjoecap@gmail.com</span><button type="button" data-modal="details">Contact me ↗</button></footer>
+</article></main>
+<button class="glass" id="work" data-modal="samples"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="1" width="7" height="7" rx="2"/><rect x="12" y="1" width="7" height="7" rx="2"/><rect x="1" y="12" width="7" height="7" rx="2"/><rect x="12" y="12" width="7" height="7" rx="2"/></svg>View work</button>
+<dialog id="samples"><form method="dialog"><button>Close</button></form><h2>Sample websites</h2><p>Five fictional businesses. Explore a sample site below.</p>
+<a href="tempo.html"><i></i><span>Tempo Run Club<em>Weekly class schedule</em></span></a>
+<a href="form.html"><i style="--pos:50%;--y:62%"></i><span>Fieldwork<em>Architecture portfolio</em></span></a>
+<a href="bloom.html"><i style="--pos:100%;--y:42%"></i><span>Blush &amp; Stem<em>Custom bouquet pricing</em></span></a>
+<a href="ridge.html"><img src="ridge.svg" alt=""><span>Ridge Tree Care<em>Local services</em></span></a>
+<a href="bakery.html"><img src="bun.svg" alt=""><span>Sunday Swirl<em>Weekend bakery menu</em></span></a></dialog>
+<dialog id="reader" aria-label="Business card close-up"><button class="dismiss">Put down ×</button></dialog>
+<dialog id="details" aria-labelledby="contactHeading"><form method="dialog"><button>Close</button></form>
+<h2 id="contactHeading">Tell me about your project</h2>
+<details><summary>Proposed price · $300</summary><p>$150 upfront and $150 before launch. Domain and hosting are separate. Optional updates would be $30–$50 per month.</p></details>
+<form id="inquiry" method="post" action="https://formsubmit.co/ajax/patjoecap@gmail.com"><input type="hidden" name="_subject" value="Website inquiry"><input type="text" hidden name="_honey" autocomplete="off">
+<label>Your name<input name="visitor" required autocomplete="name" maxlength="80" pattern=".*\S.*"></label>
+<label>Your email<input type="email" required autocomplete="email" name="email" maxlength="180"></label>
+<label>What would you like your website to do?<textarea name="message" rows="4" maxlength="1200" required></textarea></label>
+<p>FormSubmit forwards your details to patjoecap@gmail.com. Please leave out sensitive information.</p>
+<button type="submit">Send message ↗</button><button type="button" id="copy">Copy message</button>
+<output id="feedback" aria-live="polite"></output>
+</form></dialog>
+<script src="table.js"></script><script src="three.min.js"></script><script src="scene.js"></script><script src="motion.js"></script><script src="interactions.js"></script>
+<script>
+if(location.hash==='#samples'){
+ reset()
+ document.querySelector('#work').click()
+ history.replaceState(null,'',location.pathname)
+}
+</script></body></html>
